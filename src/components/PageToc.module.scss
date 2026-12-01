@@ -1,0 +1,149 @@
+.layout {
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 clamp(14px, 2vw, 28px);
+  display: grid;
+  grid-template-columns: var(--toc-width, 176px) minmax(0, 1fr);
+  gap: clamp(18px, 2.2vw, 32px);
+  align-items: start;
+}
+
+.sidebar {
+  position: sticky;
+  top: 32px;
+  padding-top: 24px;
+}
+
+.stickyInner {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding-right: 18px;
+}
+
+.headingRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(21, 21, 19, 0.08);
+}
+
+.heading {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #6b6863;
+}
+
+.count {
+  font-family: var(--font-code), ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: #8c8982;
+  font-variant-numeric: tabular-nums;
+}
+
+.nav {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  width: 100%;
+  padding: 6px 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  text-align: left;
+  color: #6b6863;
+  transition: color 0.18s ease, transform 0.18s ease;
+
+  &:hover {
+    color: #151513;
+    transform: translateX(3px);
+
+    .dash {
+      width: 16px;
+      background-color: #151513;
+    }
+  }
+}
+
+.active {
+  color: #151513;
+  font-weight: 600;
+
+  .dash {
+    width: 18px;
+    height: 2px;
+    margin-top: 9px;
+    background-color: #073684;
+  }
+}
+
+.dash {
+  flex-shrink: 0;
+  width: 11px;
+  height: 1.5px;
+  margin-top: 9px;
+  background-color: rgba(21, 21, 19, 0.24);
+  transition: width 0.2s ease, background-color 0.2s ease;
+}
+
+.label {
+  font-size: 13.5px;
+  line-height: 1.55;
+  letter-spacing: -0.01em;
+  word-break: break-word;
+}
+
+/* Draggable vertical divider handle */
+.resizer {
+  position: absolute;
+  top: 0;
+  right: -6px;
+  bottom: 0;
+  width: 13px;
+  cursor: col-resize;
+  display: flex;
+  justify-content: center;
+  touch-action: none;
+
+  &:hover .resizerLine,
+  &.resizing .resizerLine {
+    width: 2px;
+    background-color: #073684;
+  }
+}
+
+.resizerLine {
+  width: 1px;
+  height: 100%;
+  background-color: rgba(21, 21, 19, 0.09);
+  border-radius: 1px;
+  transition: width 0.15s ease, background-color 0.15s ease;
+}
+
+.content {
+  min-width: 0;
+  width: 100%;
+}
+
+@media (max-width: 1024px) {
+  .layout {
+    grid-template-columns: 1fr;
+    padding: 0;
+  }
+
+  .sidebar {
+    display: none;
+  }
+}
