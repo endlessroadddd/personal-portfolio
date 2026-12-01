@@ -1,110 +1,94 @@
-# Magic Portfolio
+# Faelan's Portfolio
 
-Magic Portfolio is a simple, clean, beginner-friendly portfolio template. It supports an MDX-based content system for projects and blog posts, an about / CV page and a gallery.
+> 04 | 大数据专业 ｜ base 深圳 & 清远 ｜ AI × Crypto × 跨境电商
 
-View the demo [here](https://magic-portfolio-demo.vercel.app).
+这是 **Faelan** 的个人作品集与研究笔记网站，基于 Next.js 构建，用于集中展示个人背景、实习与工作经历、黑客松及商业竞赛项目，以及行业与增长研究文章。
 
-![Magic Portfolio](public/images/og/home.jpg)
+---
 
-Launch your portfolio on [Aveiro](https://www.aveiro.app/marketplace/spotlight), our managed publishing platform. Update case studies, blog posts and content through MCP from your favorite AI tools.
+## 页面预览与结构说明
 
-## Getting started
+### 1. 首页概览（`/`）
 
-**1. Clone the repository**
+首屏聚焦个人定位与核心入口，通过四个导航模块直达各板块内容。
+
+![首页概览](public/images/readme/home.png)
+
+### 2. 关于我与工作经历（`/about`）
+
+展示个人基本情况、自媒体创作经历（小红书主页与笔记墙），以及 2025–2026 年的工作与实习履历：
+
+- **MEXC**（Top5 交易所 · 增长运营）：区域交易活动策划、推广执行与活动效果复盘
+- **BingX**（Top10 交易所 · 增长运营）：面向东南亚市场推进社群用户转化与合作渠道再激活
+- **Yala**（币安投资 · 市场运营）：比特币金融产品用户教育、社区运营与增长活动
+- **网易**（互联网大厂 · 内容运营）：青媒计划双端账号增长、AI 内容生产体系搭建与 5,000+ 人私域社群运营
+- **SparkLab**（AI 产品孵化器 · 开发者关系）：对接 30+ 独立开发者，负责开发者网络搭建、内部研究合集撰写与线下 Hacker House 组织
+
+![关于我与工作经历](public/images/readme/about.png)
+
+### 3. 黑客松及比赛经历（`/hackathons`）
+
+以项目详情页形式呈现 0→1 产品方案、商业与增长模型、定量建模及演示视频：
+
+- **ScrollX**：Web3 Growth & User Onboarding（基于 KOL 渠道与链上激励的用户转化模型）
+- **AI Companion**：Consumer Insights & Quantitative Modeling（社媒文本挖掘、三阶段 PPS 调查、熵权评价 × SEM-ANN 与 K-means 客群分群）
+- **Swaplus**：Multi-Currency Flash Exchange & AI Treasury（链上链下数据融合驱动的单笔闪兑与智能理财闭环）
+
+![黑客松及比赛经历](public/images/readme/hackathons.png)
+
+### 4. 研究笔记与博客（`/blog`）
+
+支持站内 MDX 全文阅读与左侧目录跳转，收录以下研究与复盘：
+
+- 增长训练营 101：寻找 PMF，把握增长节奏
+- 用户生命周期调研报告
+- 深度解析 Yala 与 BitSmiley | 解锁万亿 BTC 市值的 DeFi 革命将如何改写加密史？
+- 比特币生态盘点：从数字黄金到去中心化基础设施的三阶跃迁
+
+![研究笔记与博客](public/images/readme/blog.png)
+
+---
+
+## 技术栈与目录结构
+
+- **框架**：Next.js 16 (App Router) + React + TypeScript
+- **样式与组件**：SCSS Modules + Once UI
+- **内容管理**：MDX（`src/app/blog/posts/`）+ 结构化配置（`src/resources/content.tsx`、`src/resources/hackathons.ts`）
+
+```text
+src/
+├── app/
+│   ├── page.tsx                 # 首页
+│   ├── about/                   # 关于我与工作经历
+│   ├── hackathons/              # 黑客松与比赛经历
+│   ├── blog/                    # 博客列表、MDX 文章与详情页
+│   ├── work/                    # 专项项目展示（如 SZTU 区块链协会等）
+│   └── gallery/                 # 影像画廊
+├── components/                  # 页面布局与各模块 UI 组件
+└── resources/                   # 个人资料、经历与竞赛数据源
 ```
-git clone https://github.com/once-ui-system/magic-portfolio.git
-```
 
-**2. Install dependencies**
-```
+---
+
+## 本地运行
+
+```bash
+# 安装依赖
 npm install
-```
 
-**3. Run dev server**
-```
+# 开发模式（热更新）
 npm run dev
+
+# 生产构建并启动
+npm run build
+npm run start
 ```
 
-**4. Edit config**
-```
-src/resources/once-ui.config.ts
-```
+---
 
-**5. Edit content**
-```
-src/resources/content.tsx
-```
+## 联系方式
 
-**6. Create blog posts / projects**
-```
-Add a new .mdx file to src/app/blog/posts or src/app/work/projects
-```
-
-### Password-protected pages
-
-List the paths in `protectedRoutes` in `src/resources/once-ui.config.ts`, then set these environment variables (see `.env.example`):
-
-| Variable | |
-|---|---|
-| `PAGE_ACCESS_PASSWORD` | The password visitors enter. |
-| `PAGE_ACCESS_SECRET` | A long random string (for example `openssl rand -base64 32`) that signs the access cookie. Recommended; without it a key derived from the password is used, so changing the password signs everyone out. |
-
-Protection runs on the server: `src/proxy.ts` and the blog and work pages check the signed, HttpOnly cookie that `/api/authenticate` sets (valid for one hour), so a protected page's content is never sent without the password. Password attempts are rate limited per visitor. The page's title, summary and cover still appear in project and post lists.
-
-Magic Portfolio was built with [Once UI](https://once-ui.com) for [Next.js](https://nextjs.org). It requires Node.js 20.9 or later.
-
-## Documentation
-
-Docs available at: [docs.once-ui.com](https://docs.once-ui.com/docs/magic-portfolio/quick-start)
-
-## Features
-
-### Once UI
-- All tokens, components & features of [Once UI](https://once-ui.com)
-
-### SEO
-- Automatic open-graph and X image generation with next/og
-- RSS feed at `/api/rss`
-- Automatic schema and metadata generation based on the content file
-
-### Design
-- Responsive layout optimized for all screen sizes
-- Timeless design without heavy animations and motion
-- Endless customization options through [data attributes](https://once-ui.com/docs/theming)
-
-### Content
-- Render sections conditionally based on the content file
-- Enable or disable pages for blog, work, gallery and about / CV
-- Generate and display social links automatically
-- Set up password protection for URLs
-- Write math in posts with LaTeX between `$$` signs, rendered with KaTeX
-
-### Newsletter
-- Signups from the home page and blog go straight into your [Aveiro](https://www.aveiro.app) audience, where you also write and send the newsletter
-- Create an embed form in Aveiro under Audience → Embed and paste its public ID as `aveiroEmbedId` in `src/resources/once-ui.config.ts`
-
-### Localization
-- A localized, earlier version of Magic Portfolio is available with the next-intl library
-- To use localization, switch to the [`localization-(Once-UI-0.4.2)`](https://github.com/once-ui-system/magic-portfolio/tree/localization-%28Once-UI-0.4.2%29) branch
-
-## Creators
-
-Lorant One: [Threads](https://www.threads.net/@lorant.one) / [LinkedIn](https://www.linkedin.com/in/lorant-one/)
-
-## Get involved
-
-- Join the Design Engineers Club on [Discord](https://discord.com/invite/5EyAQ4eNdS) and share your project with us!
-- Deployed your docs? Share it on the [Once UI Hub](https://once-ui.com/hub) too! We feature our favorite apps on our landing page.
-
-## License
-
-Distributed under the CC BY-NC 4.0 License.
-- Attribution is required.
-- Commercial usage is not allowed.
-- You can extend the license to [Dopler CC](https://dopler.app/license) by purchasing a [Once UI Pro](https://once-ui.com/pricing) license.
-
-See `LICENSE` for more information.
-
-## Deploy with Vercel
-
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fonce-ui-system%2Fmagic-portfolio&project-name=portfolio&repository-name=portfolio&redirect-url=https%3A%2F%2Fgithub.com%2Fonce-ui-system%2Fmagic-portfolio&demo-title=Magic%20Portfolio&demo-description=Showcase%20your%20designers%20or%20developer%20portfolio&demo-url=https%3A%2F%2Fmagic-portfolio-demo.vercel.app&demo-image=%2F%2Fraw.githubusercontent.com%2Fonce-ui-system%2Fmagic-portfolio%2Fmain%2Fpublic%2Fimages%2Fog%2Fhome.jpg)
+- **X (Twitter)**：[@0xFaelan](https://x.com/0xFaelan)
+- **小红书**：[Faelan 的小红书主页](https://www.xiaohongshu.com/user/profile/61ef9922000000001000882c)
+- **Email**：`cyx1942677152@gmail.com`
+- **WeChat**：`endless_road139`
