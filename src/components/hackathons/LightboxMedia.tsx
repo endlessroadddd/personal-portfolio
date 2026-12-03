@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { createPortal } from "react-dom";
+import { useLocale } from "@/i18n/LocaleContext";
 import styles from "./hackathons.module.scss";
 
 interface LightboxMediaProps {
@@ -19,6 +20,7 @@ export function LightboxMedia({
   frameClassName,
   imgClassName,
 }: LightboxMediaProps) {
+  const { isEn } = useLocale();
   const [open, setOpen] = useState(false);
 
   const handleClose = useCallback(() => {
@@ -52,11 +54,11 @@ export function LightboxMedia({
           setOpen(true);
         }}
         className={`${styles.zoomTrigger} ${frameClassName ?? ""}`}
-        aria-label={`放大查看：${label ?? alt}`}
+        aria-label={isEn ? `Zoom image: ${label ?? alt}` : `放大查看：${label ?? alt}`}
       >
         <img src={src} alt={alt} className={imgClassName ?? styles.mediaImg} />
         <span className={styles.zoomBadge} aria-hidden="true">
-          点击放大
+          {isEn ? "Zoom" : "点击放大"}
         </span>
       </button>
 
@@ -82,9 +84,9 @@ export function LightboxMedia({
                   e.stopPropagation();
                   handleClose();
                 }}
-                aria-label="关闭大图预览"
+                aria-label={isEn ? "Close image preview" : "关闭大图预览"}
               >
-                关闭 · ESC
+                {isEn ? "Close · ESC" : "关闭 · ESC"}
               </button>
             </div>
             <div className={styles.lightboxCanvas}>

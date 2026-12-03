@@ -19,7 +19,7 @@
 .topHeader {
   display: flex;
   justify-content: space-between;
-  align-items: flex-end;
+  align-items: stretch;
   gap: 32px;
   padding-bottom: 20px;
   border-bottom: 1px solid rgba(0, 0, 0, 0.09);
@@ -28,15 +28,35 @@
 
 .heroLeft {
   max-width: 840px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.eyebrowBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
 }
 
 .monoTag {
-  margin: 0 0 10px;
+  margin: 0;
   font-family: var(--font-code), ui-monospace, SFMono-Regular, Menlo, monospace;
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.16em;
   color: #073684;
+}
+
+.mobileLangSlot {
+  display: none;
+}
+
+.desktopLangSlot {
+  display: flex;
+  justify-content: flex-end;
 }
 
 .heroTitle {
@@ -58,7 +78,8 @@
   display: flex;
   flex-direction: column;
   align-items: flex-end;
-  gap: 10px;
+  justify-content: space-between;
+  gap: 12px;
 }
 
 .bioCopy {
@@ -250,8 +271,21 @@
 
   .topHeader {
     flex-direction: column;
-    align-items: flex-start;
+    align-items: stretch;
     gap: 14px;
+  }
+
+  .heroLeft {
+    max-width: none;
+  }
+
+  .mobileLangSlot {
+    display: flex;
+    flex-shrink: 0;
+  }
+
+  .desktopLangSlot {
+    display: none;
   }
 
   .heroRight {

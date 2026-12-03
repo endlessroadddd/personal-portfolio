@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useLocale } from "@/i18n/LocaleContext";
 import styles from "./hackathons.module.scss";
 
 interface VideoPreviewPlayerProps {
@@ -18,9 +19,12 @@ export function VideoPreviewPlayer({
   posterSrc,
   posterAlt,
   durationLabel = "03:59",
-  captionLabel = "点击直接播放产品演示",
+  captionLabel,
 }: VideoPreviewPlayerProps) {
+  const { isEn } = useLocale();
   const [playing, setPlaying] = useState(false);
+  const resolvedCaption =
+    captionLabel ?? (isEn ? "Click to play product demo" : "点击直接播放产品演示");
 
   return (
     <div className={styles.videoFrame}>
@@ -48,7 +52,7 @@ export function VideoPreviewPlayer({
               onClick={() => setPlaying(false)}
               className={styles.videoCollapseBtn}
             >
-              收起
+              {isEn ? "Close" : "收起"}
             </button>
           </div>
         </>
@@ -57,7 +61,7 @@ export function VideoPreviewPlayer({
           type="button"
           onClick={() => setPlaying(true)}
           className={styles.videoPosterBtn}
-          aria-label={`${captionLabel}：${posterAlt}`}
+          aria-label={`${resolvedCaption}：${posterAlt}`}
         >
           <img src={posterSrc} alt={posterAlt} className={styles.videoPosterImg} />
           <span className={styles.videoScrim} aria-hidden="true" />
@@ -67,7 +71,7 @@ export function VideoPreviewPlayer({
             </svg>
           </span>
           <span className={styles.videoMetaBar} aria-hidden="true">
-            <span className={styles.videoMetaLabel}>{captionLabel}</span>
+            <span className={styles.videoMetaLabel}>{resolvedCaption}</span>
             <span className={styles.videoDuration}>{durationLabel}</span>
           </span>
         </button>

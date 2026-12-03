@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useLocale } from "@/i18n/LocaleContext";
 import { person } from "@/resources";
 import styles from "./Header.module.scss";
 
@@ -9,24 +10,30 @@ interface RailItem {
   href: string;
   matchPrefix: string;
   label: string;
-  shortLabel: string;
+  shortLabel: { zh: string; en: string };
 }
 
 const navItems: RailItem[] = [
-  { href: "/", matchPrefix: "/", label: "HOME", shortLabel: "Home" },
-  { href: "/about", matchPrefix: "/about", label: "ABOUT", shortLabel: "About" },
+  { href: "/", matchPrefix: "/", label: "HOME", shortLabel: { zh: "Home", en: "Home" } },
+  { href: "/about", matchPrefix: "/about", label: "ABOUT", shortLabel: { zh: "About", en: "About" } },
   {
     href: "/about#Work%20Experience",
     matchPrefix: "#exp",
     label: "EXP",
-    shortLabel: "工作经历",
+    shortLabel: { zh: "工作经历", en: "Exp" },
   },
-  { href: "/hackathons", matchPrefix: "/hackathons", label: "AWARDS", shortLabel: "比赛" },
-  { href: "/blog", matchPrefix: "/blog", label: "BLOG", shortLabel: "Blog" },
+  {
+    href: "/hackathons",
+    matchPrefix: "/hackathons",
+    label: "AWARDS",
+    shortLabel: { zh: "比赛", en: "Awards" },
+  },
+  { href: "/blog", matchPrefix: "/blog", label: "BLOG", shortLabel: { zh: "Blog", en: "Blog" } },
 ];
 
 export const Header = () => {
   const pathname = usePathname() ?? "/";
+  const { locale } = useLocale();
   const currentYear = new Date().getFullYear();
   const initial = (person.firstName?.[0] || "F").toUpperCase();
 
@@ -73,7 +80,7 @@ export const Header = () => {
             href={item.href}
             className={`${styles.mobileLink} ${isActive(item.matchPrefix) ? styles.mobileActive : ""}`}
           >
-            {item.shortLabel}
+            {item.shortLabel[locale]}
           </Link>
         ))}
       </nav>

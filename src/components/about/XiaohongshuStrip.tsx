@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { createPortal } from "react-dom";
+import { useLocale } from "@/i18n/LocaleContext";
 import styles from "./about.module.scss";
 
 const XHS_PROFILE_URL =
@@ -9,6 +10,7 @@ const XHS_PROFILE_URL =
 const XHS_ID = "endless_road139";
 
 export function XiaohongshuStrip() {
+  const { isEn } = useLocale();
   const [copied, setCopied] = useState(false);
   const [lightboxOpen, setLightboxOpen] = useState(false);
 
@@ -60,19 +62,26 @@ export function XiaohongshuStrip() {
       <div className={styles.xhsStrip} id="Xiaohongshu">
         <div className={styles.xhsInfo}>
           <span className={styles.xhsEyebrow}>XIAOHONGSHU · @FAELAN🦈</span>
-          <h2 className={styles.xhsTitle}>小红书内容创作者</h2>
+          <h2 className={styles.xhsTitle}>
+            {isEn ? "Xiaohongshu Content Creator" : "小红书内容创作者"}
+          </h2>
           <p className={styles.xhsCopy}>
-            持续输出 AI 实战、Crypto 观察与创投笔记，用真实互动验证内容增长。
+            {isEn
+              ? "Publishing hands-on AI workflows, market insights & venture notes—validating content growth through organic community engagement."
+              : "持续输出 AI 实战、Crypto 观察与创投笔记，用真实互动验证内容增长。"}
           </p>
           <div className={styles.xhsStats}>
             <span>
-              <strong>1,654</strong>粉丝
+              <strong>1,654</strong>
+              {isEn ? " Followers" : "粉丝"}
             </span>
             <span>
-              <strong>5,700</strong>赞藏
+              <strong>5,700</strong>
+              {isEn ? " Likes & Saves" : "赞藏"}
             </span>
             <span>
-              <strong className={styles.xhsStatAccent}>3.45×</strong>赞藏粉比
+              <strong className={styles.xhsStatAccent}>3.45×</strong>
+              {isEn ? " Engagement Ratio" : "赞藏粉比"}
             </span>
           </div>
           <div className={styles.xhsActions}>
@@ -82,15 +91,21 @@ export function XiaohongshuStrip() {
               rel="noopener noreferrer"
               className={styles.xhsVisitBtn}
             >
-              访问主页 ↗
+              {isEn ? "Visit Profile ↗" : "访问主页 ↗"}
             </a>
             <button
               type="button"
               onClick={handleCopyId}
               className={`${styles.xhsCopyBtn} ${copied ? styles.xhsCopyBtnDone : ""}`}
-              aria-label={`复制小红书号 ${XHS_ID}`}
+              aria-label={isEn ? `Copy Xiaohongshu ID ${XHS_ID}` : `复制小红书号 ${XHS_ID}`}
             >
-              {copied ? `已复制 ${XHS_ID} ✓` : `复制 ${XHS_ID}`}
+              {copied
+                ? isEn
+                  ? `Copied ${XHS_ID} ✓`
+                  : `已复制 ${XHS_ID} ✓`
+                : isEn
+                  ? `Copy ${XHS_ID}`
+                  : `复制 ${XHS_ID}`}
             </button>
           </div>
         </div>
@@ -102,26 +117,30 @@ export function XiaohongshuStrip() {
             e.stopPropagation();
             setLightboxOpen(true);
           }}
-          aria-label="放大查看小红书主页与笔记墙原图"
+          aria-label={
+            isEn
+              ? "Enlarge Xiaohongshu profile and notes wall screenshot"
+              : "放大查看小红书主页与笔记墙原图"
+          }
         >
           <div className={styles.xhsFusedCanvas}>
             <div className={styles.xhsProfilePane}>
               <img
                 src="/images/about/xhs-profile.png"
-                alt="Faelan 小红书主页简介（1654 粉丝 · 5700 获赞与收藏）"
+                alt="Faelan Xiaohongshu profile (1,654 followers · 5,700 likes & saves)"
                 className={styles.xhsProfileImg}
               />
             </div>
             <div className={styles.xhsNotesPane}>
               <img
                 src="/images/about/xhs-notes.jpg"
-                alt="Faelan 小红书主页笔记列表"
+                alt="Faelan Xiaohongshu notes wall"
                 className={styles.xhsNotesImg}
               />
             </div>
           </div>
           <span className={styles.xhsZoomHint} aria-hidden="true">
-            点击查看大图 ⤢
+            {isEn ? "Click to enlarge ⤢" : "点击查看大图 ⤢"}
           </span>
         </button>
       </div>
@@ -132,7 +151,7 @@ export function XiaohongshuStrip() {
           <div
             role="dialog"
             aria-modal="true"
-            aria-label="Faelan 小红书主页大图预览"
+            aria-label={isEn ? "Faelan Xiaohongshu full preview" : "Faelan 小红书主页大图预览"}
             className={styles.xhsLightboxOverlay}
             onClick={(e) => {
               e.stopPropagation();
@@ -141,7 +160,9 @@ export function XiaohongshuStrip() {
           >
             <div className={styles.xhsLightboxTopBar}>
               <span className={styles.xhsLightboxTitle}>
-                小红书 · faelan🦈（ID: {XHS_ID}）
+                {isEn
+                  ? `Xiaohongshu · faelan🦈 (ID: ${XHS_ID})`
+                  : `小红书 · faelan🦈（ID: ${XHS_ID}）`}
               </span>
               <div className={styles.xhsLightboxControls}>
                 <a
@@ -151,7 +172,7 @@ export function XiaohongshuStrip() {
                   className={styles.xhsLightboxLink}
                   onClick={(e) => e.stopPropagation()}
                 >
-                  前往小红书主页 ↗
+                  {isEn ? "Open Profile ↗" : "前往小红书主页 ↗"}
                 </a>
                 <button
                   type="button"
@@ -160,9 +181,9 @@ export function XiaohongshuStrip() {
                     e.stopPropagation();
                     handleClose();
                   }}
-                  aria-label="关闭大图预览"
+                  aria-label={isEn ? "Close preview" : "关闭大图预览"}
                 >
-                  关闭 · ESC
+                  {isEn ? "Close · ESC" : "关闭 · ESC"}
                 </button>
               </div>
             </div>
@@ -174,13 +195,13 @@ export function XiaohongshuStrip() {
                 <div className={styles.xhsLightboxHeaderImgWrap}>
                   <img
                     src="/images/about/xhs-profile.png"
-                    alt="Faelan 小红书主页简介"
+                    alt="Faelan Xiaohongshu profile"
                     className={styles.xhsLightboxProfileImg}
                   />
                 </div>
                 <img
                   src="/images/about/xhs-notes.jpg"
-                  alt="Faelan 小红书主页笔记列表"
+                  alt="Faelan Xiaohongshu notes list"
                   className={styles.xhsLightboxNotesImg}
                 />
               </div>

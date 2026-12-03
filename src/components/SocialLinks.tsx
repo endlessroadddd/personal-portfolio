@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import { useLocale } from "@/i18n/LocaleContext";
 import { social } from "@/resources";
 import { iconLibrary } from "@/resources/icons";
 import styles from "./SocialLinks.module.scss";
@@ -9,7 +10,16 @@ interface SocialLinksProps {
   variant?: "compact" | "pills" | "footer";
 }
 
+const SOCIAL_LABELS_EN: Record<string, string> = {
+  微信: "WeChat",
+  谷歌邮箱: "Gmail",
+  小红书: "Xiaohongshu",
+  推特: "X",
+  GitHub: "GitHub",
+};
+
 export const SocialLinks: React.FC<SocialLinksProps> = ({ variant = "compact" }) => {
+  const { isEn } = useLocale();
   const [copiedName, setCopiedName] = useState<string | null>(null);
 
   const handleCopy = async (e: React.MouseEvent, name: string, text: string) => {
@@ -17,7 +27,6 @@ export const SocialLinks: React.FC<SocialLinksProps> = ({ variant = "compact" })
     try {
       await navigator.clipboard.writeText(text);
     } catch {
-      // Fallback for non-HTTPS/restricted clipboard environments
       try {
         const textarea = document.createElement("textarea");
         textarea.value = text;
@@ -43,12 +52,15 @@ export const SocialLinks: React.FC<SocialLinksProps> = ({ variant = "compact" })
         const IconComp = iconLibrary[item.icon];
         if (!IconComp) return null;
 
+        const displayName = isEn ? (SOCIAL_LABELS_EN[item.name] ?? item.name) : item.name;
         const isCopied = copiedName === item.name;
         const title = item.copyText
-          ? `${item.name}：${item.copyText}（点击复制）`
+          ? isEn
+            ? `${displayName}: ${item.copyText} (Click to copy)`
+            : `${item.name}：${item.copyText}（点击复制）`
           : item.handle
-            ? `${item.name} · ${item.handle}`
-            : item.name;
+            ? `${displayName} · ${item.handle}`
+            : displayName;
 
         if (item.copyText) {
           return (
@@ -61,10 +73,12 @@ export const SocialLinks: React.FC<SocialLinksProps> = ({ variant = "compact" })
               onClick={(e) => handleCopy(e, item.name, item.copyText!)}
             >
               <IconComp className={styles.icon} aria-hidden="true" />
-              {variant === "pills" && <span>{isCopied ? "已复制 ✓" : item.name}</span>}
+              {variant === "pills" && (
+                <span>{isCopied ? (isEn ? "Copied ✓" : "已复制 ✓") : displayName}</span>
+              )}
               {isCopied && (
                 <span className={styles.microToast} role="status">
-                  已复制 {item.copyText}
+                  {isEn ? `Copied ${item.copyText}` : `已复制 ${item.copyText}`}
                 </span>
               )}
             </button>
@@ -84,7 +98,7 @@ export const SocialLinks: React.FC<SocialLinksProps> = ({ variant = "compact" })
             onClick={(e) => e.stopPropagation()}
           >
             <IconComp className={styles.icon} aria-hidden="true" />
-            {variant === "pills" && <span>{item.name}</span>}
+            {variant === "pills" && <span>{displayName}</span>}
           </a>
         );
       })}

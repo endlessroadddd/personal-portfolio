@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
+import { useLocale } from "@/i18n/LocaleContext";
 import styles from "./PageToc.module.scss";
 
 export interface TocItem {
@@ -21,9 +22,11 @@ const STORAGE_KEY = "portfolio_toc_width";
 
 export const TocPageLayout: React.FC<TocPageLayoutProps> = ({
   items,
-  heading = "目录",
+  heading,
   children,
 }) => {
+  const { isEn } = useLocale();
+  const resolvedHeading = heading ?? (isEn ? "Contents" : "目录");
   const [activeId, setActiveId] = useState<string>(items[0]?.id ?? "");
   const [sidebarWidth, setSidebarWidth] = useState<number>(DEFAULT_WIDTH);
   const [isDragging, setIsDragging] = useState<boolean>(false);
@@ -145,10 +148,10 @@ export const TocPageLayout: React.FC<TocPageLayoutProps> = ({
       style={{ ["--toc-width" as string]: `${sidebarWidth}px` }}
     >
       {items.length > 0 && (
-        <aside className={styles.sidebar} aria-label="页面目录">
+        <aside className={styles.sidebar} aria-label={isEn ? "Page table of contents" : "页面目录"}>
           <div className={styles.stickyInner}>
             <div className={styles.headingRow}>
-              <span className={styles.heading}>{heading}</span>
+              <span className={styles.heading}>{resolvedHeading}</span>
               <span className={styles.count}>
                 {String(items.length).padStart(2, "0")}
               </span>
@@ -175,8 +178,16 @@ export const TocPageLayout: React.FC<TocPageLayoutProps> = ({
             <div
               role="separator"
               aria-orientation="vertical"
-              aria-label="左右拖动调整目录宽幅（双击恢复默认）"
-              title="左右拖动调整目录宽度（双击恢复默认）"
+              aria-label={
+                isEn
+                  ? "Drag horizontally to resize sidebar (double-click to reset)"
+                  : "左右拖动调整目录宽幅（双击恢复默认）"
+              }
+              title={
+                isEn
+                  ? "Drag to resize sidebar (double-click to reset)"
+                  : "左右拖动调整目录宽度（双击恢复默认）"
+              }
               onPointerDown={handleResizeStart}
               onDoubleClick={handleResetWidth}
               className={`${styles.resizer} ${isDragging ? styles.resizing : ""}`}

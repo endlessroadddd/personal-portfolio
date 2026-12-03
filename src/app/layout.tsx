@@ -70,6 +70,11 @@ export default async function RootLayout({
                   root.setAttribute('data-theme', 'light');
                   try {
                     localStorage.setItem('data-theme', 'light');
+                    const savedLocale = localStorage.getItem('faelan_portfolio_locale');
+                    if (savedLocale === 'en' || savedLocale === 'zh') {
+                      root.setAttribute('data-locale', savedLocale);
+                      root.setAttribute('lang', savedLocale === 'en' ? 'en' : 'zh-CN');
+                    }
                   } catch (e) {}
                 } catch (e) {
                   document.documentElement.setAttribute('data-theme', 'light');

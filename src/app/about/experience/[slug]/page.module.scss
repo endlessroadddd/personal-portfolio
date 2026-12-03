@@ -5,6 +5,13 @@
   color: #111111;
 }
 
+.topBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
 .back {
   color: #073684;
   font-weight: 650;

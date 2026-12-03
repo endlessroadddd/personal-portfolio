@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { createPortal } from "react-dom";
+import { useLocale } from "@/i18n/LocaleContext";
 import styles from "./sztu.module.scss";
 
 interface SztuZoomThumbProps {
@@ -17,6 +18,7 @@ export function SztuZoomThumb({
   position = "center",
   textLabel,
 }: SztuZoomThumbProps) {
+  const { isEn } = useLocale();
   const [open, setOpen] = useState(false);
 
   const handleClose = useCallback(() => {
@@ -69,7 +71,7 @@ export function SztuZoomThumb({
             e.stopPropagation();
             setOpen(true);
           }}
-          aria-label={`放大查看：${alt}`}
+          aria-label={isEn ? `Enlarge image: ${alt}` : `放大查看：${alt}`}
         >
           <img
             src={src}
@@ -77,7 +79,7 @@ export function SztuZoomThumb({
             className={`${styles.stripThumbImg} ${posClass}`}
           />
           <span className={styles.thumbZoomPill} aria-hidden="true">
-            放大 ⤢
+            {isEn ? "Zoom ⤢" : "放大 ⤢"}
           </span>
         </button>
       )}
@@ -105,7 +107,7 @@ export function SztuZoomThumb({
                   handleClose();
                 }}
               >
-                关闭 · ESC
+                {isEn ? "Close · ESC" : "关闭 · ESC"}
               </button>
             </div>
             <div className={styles.lightboxCanvas}>
