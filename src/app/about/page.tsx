@@ -25,6 +25,7 @@ export default function About() {
         { id: about.intro.title, label: "关于我" },
         { id: "social-media", label: "自媒体经历" },
         { id: about.work.title, label: "工作经历" },
+        { id: "SZTU-Blockchain", label: "SZTU 链协" },
       ]}
     >
       <div className="b-section-page">
@@ -52,6 +53,9 @@ export default function About() {
             <div className="b-section-pills">
               <a href="#Work Experience" className="b-ghost-pill">
                 工作经历 ↓
+              </a>
+              <a href="#SZTU-Blockchain" className="b-ghost-pill">
+                SZTU 链协 ↓
               </a>
               <Link href="/hackathons" className="b-ghost-pill">
                 比赛经历 ↗
@@ -173,6 +177,74 @@ export default function About() {
           </div>
         </section>
       )}
+
+      {/* 01.2 / SZTU BLOCKCHAIN ASSOCIATION — Founder Lead-in Card */}
+      <section className="b-card-surface" id="SZTU-Blockchain">
+        <div className="b-inner-wrap">
+          <span className="b-index-label">01.2 / FOUNDER &amp; ECOSYSTEM</span>
+          <div className={styles.sztuEntryGrid}>
+            <div className={styles.sztuInfoCol}>
+              <div className={styles.sztuEyebrowRow}>
+                <span className={styles.sztuFounderBadge}>
+                  <span
+                    className={styles.expBadgeDot}
+                    style={{ backgroundColor: "#073684" }}
+                    aria-hidden="true"
+                  />
+                  创始人 · 会长
+                </span>
+                <span className={styles.sztuTimeTag}>2023 – 至今</span>
+              </div>
+              <h2 className={styles.sztuTitle}>SZTU 链协 · 创始人</h2>
+              <p className={styles.sztuDesc}>
+                从 <strong>0→1</strong> 创立深圳技术大学区块链协会，围绕
+                <strong>教育、技术与行业研究</strong>搭建校园 Web3 生态，统筹
+                <strong>组织架构建设、用户增长、品牌运营、商务拓展</strong>及项目管理。
+              </p>
+
+              <div className={styles.sztuMetricsRow}>
+                <div className={styles.sztuMetricItem}>
+                  <span className={styles.sztuMetricVal}>400+</span>
+                  <span className={styles.sztuMetricLabel}>校园垂直社群</span>
+                </div>
+                <div className={styles.sztuMetricItem}>
+                  <span className={styles.sztuMetricVal}>30+</span>
+                  <span className={styles.sztuMetricLabel}>行业嘉宾 / KOL</span>
+                </div>
+                <div className={styles.sztuMetricItem}>
+                  <span className={styles.sztuMetricVal}>10+</span>
+                  <span className={styles.sztuMetricLabel}>外部合作项目</span>
+                </div>
+                <div className={styles.sztuMetricItem}>
+                  <span className={styles.sztuMetricVal}>3 场</span>
+                  <span className={styles.sztuMetricLabel}>联合黑客松</span>
+                </div>
+              </div>
+
+              <div className={styles.sztuActionRow}>
+                <Link href="/work/sztu-blockchain" className={styles.sztuJumpBtn}>
+                  进入经历详情页 ↗
+                </Link>
+                <span className={styles.sztuJumpHint}>
+                  查看组织架构、商务拓展与赛事共建全貌 →
+                </span>
+              </div>
+            </div>
+
+            <Link
+              href="/work/sztu-blockchain"
+              className={styles.sztuMediaFrame}
+              aria-label="进入 SZTU 链协创始人经历详情页"
+            >
+              <img
+                src="/images/about/sztu-blockchain.jpg"
+                alt="深圳技术大学区块链协会"
+                className={styles.sztuMediaImg}
+              />
+            </Link>
+          </div>
+        </div>
+      </section>
       </div>
     </TocPageLayout>
   );

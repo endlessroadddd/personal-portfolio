@@ -27,5 +27,12 @@ export default async function sitemap() {
     lastModified: new Date().toISOString().split("T")[0],
   }));
 
-  return [...routes, ...hackathons, ...blogs, ...works];
+  const featuredPages = [
+    {
+      url: `${baseURL}/work/sztu-blockchain`,
+      lastModified: new Date().toISOString().split("T")[0],
+    },
+  ];
+
+  return [...routes, ...featuredPages, ...hackathons, ...blogs, ...works];
 }

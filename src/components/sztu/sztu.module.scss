@@ -99,6 +99,7 @@
 
   &:hover,
   &:focus-visible,
+  &:focus-within,
   &:has(:focus-visible) {
     .secDetails {
       grid-template-rows: 1fr;
@@ -111,7 +112,7 @@
     outline-offset: 3px;
   }
 
-  &:not(:hover):not(:has(:focus-visible)):not(:focus-visible) {
+  &:not(:hover):not(:focus-within):not(:has(:focus-visible)):not(:focus-visible) {
     .secRightGroup,
     .secBar > .secTag {
       display: none;
@@ -124,6 +125,27 @@
   }
 }
 
+@media (hover: none) {
+  .collapsiblePanel {
+    .secDetails {
+      grid-template-rows: 1fr;
+      opacity: 1;
+    }
+
+    &:not(:hover):not(:focus-within):not(:has(:focus-visible)):not(:focus-visible) {
+      .secRightGroup,
+      .secBar > .secTag {
+        display: flex;
+      }
+
+      .secBar {
+        border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+        padding-bottom: 10px;
+      }
+    }
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .collapsiblePanel .secDetails {
     transition: none;
@@ -131,9 +153,7 @@
 }
 
 .heroPanel {
-  background:
-    radial-gradient(circle at 90% 20%, rgba(7, 54, 132, 0.06), transparent 38%),
-    linear-gradient(180deg, #ffffff 0%, #f8f9fa 100%);
+  background: #ffffff;
   padding: 24px 30px 20px;
 }
 

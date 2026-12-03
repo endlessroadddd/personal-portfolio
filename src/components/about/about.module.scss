@@ -729,18 +729,19 @@
   }
 }
 
-/* SZTU Blockchain Association — Founder Lead-in Card (Option 1) */
+/* SZTU Blockchain Association — Founder Lead-in Card */
 .sztuEntryGrid {
+  margin-top: 18px;
   display: grid;
-  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.95fr);
-  gap: clamp(24px, 3.4vw, 38px);
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.92fr);
+  gap: clamp(24px, 3.4vw, 40px);
   align-items: center;
 }
 
 .sztuInfoCol {
   display: flex;
   flex-direction: column;
-  gap: 13px;
+  gap: 14px;
 }
 
 .sztuEyebrowRow {
@@ -751,56 +752,84 @@
 }
 
 .sztuFounderBadge {
-  font-family: var(--font-code), ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 11px;
-  font-weight: 600;
-  color: #073684;
-  background: rgba(7, 54, 132, 0.08);
-  padding: 3.5px 10px;
-  border-radius: 999px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 5px;
+  background: #f4f4f5;
+  font-size: 12px;
+  font-weight: 650;
+  line-height: 1;
+  color: #18181b;
+  letter-spacing: 0.02em;
 }
 
 .sztuTimeTag {
   font-family: var(--font-code), ui-monospace, SFMono-Regular, Menlo, monospace;
   font-size: 12px;
   font-weight: 500;
-  color: #6b6863;
+  color: #71717a;
+  font-variant-numeric: tabular-nums;
 }
 
 .sztuTitle {
   margin: 0;
-  font-size: clamp(24px, 2.6vw, 28px);
+  font-size: clamp(26px, 2.8vw, 34px);
   font-weight: 800;
-  letter-spacing: -0.03em;
-  line-height: 1.18;
-  color: #151513;
+  letter-spacing: -0.035em;
+  line-height: 1.15;
+  color: #111111;
 }
 
 .sztuDesc {
   margin: 0;
   font-size: 15px;
-  line-height: 1.75;
-  color: #35332f;
-  font-weight: 450;
+  line-height: 1.72;
+  color: #52525b;
+  font-weight: 400;
+
+  strong {
+    font-weight: 650;
+    color: #111111;
+  }
 }
 
-.sztuDutyGrid {
+.sztuMetricsRow {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  padding: 14px 0;
+  margin: 2px 0;
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.sztuMetricItem {
   display: flex;
-  flex-wrap: wrap;
-  gap: 7px;
-  padding: 2px 0 6px;
+  flex-direction: column;
+  gap: 3px;
+  padding: 0 12px;
+  border-left: 1px solid rgba(0, 0, 0, 0.08);
+
+  &:first-child {
+    padding-left: 0;
+    border-left: none;
+  }
 }
 
-.sztuDutyChip {
-  font-size: 12px;
+.sztuMetricVal {
+  font-size: clamp(18px, 1.8vw, 22px);
+  font-weight: 750;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  color: #111111;
+  font-variant-numeric: tabular-nums;
+}
+
+.sztuMetricLabel {
+  font-size: 11.5px;
+  color: #71717a;
   font-weight: 500;
-  color: #3f3d39;
-  background: #f7f6f2;
-  border: 1px solid rgba(21, 21, 19, 0.08);
-  padding: 4.5px 11px;
-  border-radius: 6px;
 }
 
 .sztuActionRow {
@@ -808,50 +837,50 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 14px;
-  margin-top: 4px;
+  margin-top: 2px;
 }
 
 .sztuJumpBtn {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 9.5px 20px;
+  padding: 10px 20px;
   border-radius: 999px;
   background: #073684;
   color: #ffffff !important;
   font-size: 13.5px;
   font-weight: 700;
   text-decoration: none;
-  box-shadow: 0 6px 18px rgba(7, 54, 132, 0.24);
+  box-shadow: 0 6px 18px rgba(7, 54, 132, 0.22);
   transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
 
   &:hover {
     background: #052761;
     transform: translateY(-2px);
-    box-shadow: 0 10px 24px rgba(7, 54, 132, 0.34);
+    box-shadow: 0 10px 24px rgba(7, 54, 132, 0.32);
   }
 }
 
 .sztuJumpHint {
   font-size: 12.5px;
-  color: #6b6863;
+  color: #71717a;
 }
 
 .sztuMediaFrame {
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 16px;
+  border-radius: 18px;
   overflow: hidden;
-  background: #072a6b;
-  border: 1px solid rgba(21, 21, 19, 0.08);
-  box-shadow: 0 8px 24px rgba(7, 42, 107, 0.18);
+  background: #063583;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  box-shadow: 0 10px 28px rgba(7, 54, 132, 0.16);
   aspect-ratio: 16 / 10;
   transition: transform 0.24s ease, box-shadow 0.24s ease;
 
   &:hover {
     transform: translateY(-2px);
-    box-shadow: 0 14px 32px rgba(7, 42, 107, 0.26);
+    box-shadow: 0 16px 36px rgba(7, 54, 132, 0.24);
   }
 }
 
@@ -865,5 +894,17 @@
 @media (max-width: 900px) {
   .sztuEntryGrid {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .sztuMetricsRow {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px 0;
+  }
+
+  .sztuMetricItem:nth-child(3) {
+    padding-left: 0;
+    border-left: none;
   }
 }
