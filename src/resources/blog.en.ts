@@ -17,7 +17,7 @@ export interface BlogPostEnOverlay {
 export const blogSectionEn = {
   title: "Blog & Notes",
   description:
-    "Field notes and deep-dive research on product-market fit (PMF), trading platform user lifecycle segmentation, digital asset clearing, and underlying financial infrastructure.",
+    "Field notes and deep-dive research on product-market fit (PMF), trading platform user lifecycle segmentation, cross-border crypto card growth, and underlying financial infrastructure.",
 };
 
 export const BLOG_POSTS_EN: Record<string, BlogPostEnOverlay> = {
@@ -75,6 +75,34 @@ export const BLOG_POSTS_EN: Record<string, BlogPostEnOverlay> = {
         index: "03 · Budget Focus",
         title: "Replace Blanket Coupons with High-Marginal-Lift Cohorts",
         body: "Concentrate product nudges and fee rebates on funded newcomers who haven't traded within 7 days, active traders newly slipping into decline, and dormant users still holding ≥ $10 balances.",
+      },
+    ],
+  },
+  "paymight-ucard-growth": {
+    tocLabel: "PayMight U-Card Growth",
+    title: "PayMight Crypto Card (U-Card) Growth Operations Plan",
+    subtitle:
+      "Competitor Benchmarks, UX & Social Audit, Core Growth Levers & Compliance Red Lines",
+    category: "Cross-Border Payments & Growth",
+    focusArea: "Competitor Benchmarks · UX/Social Audit · Risk Guardrails",
+    sourceLabel: "Original Portfolio Plan",
+    summary:
+      "Crypto card demand is real, but card issuance and payment rails sit with licensed issuers and card networks. Without cashback budgets, PayMight should focus on local-bank off-ramping and T+1 KYC, fix immediate product/website conversion bugs first, and grow through real off-ramp demos, step-by-step points, and honest risk expectations.",
+    takeaways: [
+      {
+        index: "01 · Positioning",
+        title: "Skip Cashback Wars; Lead with Local-Bank Off-Ramps & Fast KYC",
+        body: "Rivals rely on token lockups and high cashback. PayMight should highlight T+1 ID/passport KYC and local-bank off-ramping while publishing a clear public fee schedule.",
+      },
+      {
+        index: "02 · Fix UX First",
+        title: "Patch Conversion Bugs Before Scaling Incentives",
+        body: "Live walkthroughs found broken Telegram redirects, duplicate referral tasks, and mainnet-only USDC fees. Fix these blockers first, then layer small PPT point rewards across KYC, deposit, Apple Pay, and first spend.",
+      },
+      {
+        index: "03 · Risk Red Lines",
+        title: "Card Rails Depend on Issuers—Never Over-Promise",
+        body: "From Morph Black's exit: never over-promise fees or yields, avoid tying card utility to fragile token narratives, stay cautious on mainland China features, and publish clear refund rules upfront.",
       },
     ],
   },

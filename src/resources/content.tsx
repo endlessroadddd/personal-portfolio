@@ -307,7 +307,7 @@ const blog: Blog = {
   label: "Blog & Notes",
   title: "Blog & Notes",
   description:
-    "围绕产品市场契合（PMF）、交易平台用户生命周期分层、数字资产清结算与底层金融基础设施的实战笔记与深度研报。",
+    "围绕产品市场契合（PMF）、交易平台用户生命周期分层、跨境支付卡增长运营与底层金融基础设施的实战笔记与深度研报。",
 };
 
 const work: Work = {

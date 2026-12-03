@@ -88,15 +88,15 @@ const PILLARS: FilmPillar[] = [
   {
     id: "blog",
     index: "04",
-    badge: "04 ESSAYS ↗",
+    badge: "05 ESSAYS ↗",
     title: { zh: "Blog & Notes", en: "Blog & Notes" },
     description: {
-      zh: "PMF 增长节奏、用户生命周期调研与 BTCFi 深度研报",
-      en: "PMF growth cadence, user lifecycle segmentation & BTCFi protocol research",
+      zh: "PMF 增长节奏、用户生命周期调研、跨境支付卡增长方案与 BTCFi 深度研报",
+      en: "PMF growth cadence, user lifecycle segmentation, crypto card growth & BTCFi research",
     },
     metaLeft: {
-      zh: "PMF · 生命周期 · BTCFi",
-      en: "PMF · Lifecycle · BTCFi",
+      zh: "PMF · 生命周期 · 支付增长 · BTCFi",
+      en: "PMF · Lifecycle · Card Growth · BTCFi",
     },
     metaRight: {
       zh: "阅读全部文章 →",
