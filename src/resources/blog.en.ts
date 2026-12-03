@@ -17,7 +17,7 @@ export interface BlogPostEnOverlay {
 export const blogSectionEn = {
   title: "Blog & Notes",
   description:
-    "Field notes and deep-dive research on product-market fit (PMF), trading platform user lifecycle segmentation, cross-border crypto card growth, and underlying financial infrastructure.",
+    "Field notes and deep-dive research on product-market fit (PMF), trading platform user lifecycle segmentation, exchange product teardowns, cross-border crypto card growth, and financial infrastructure.",
 };
 
 export const BLOG_POSTS_EN: Record<string, BlogPostEnOverlay> = {
@@ -31,7 +31,7 @@ export const BLOG_POSTS_EN: Record<string, BlogPostEnOverlay> = {
     sourceLabel: "WeChat Official Account · SZTUBA",
     externalLinkLabel: "Read Original on WeChat ↗",
     summary:
-      "Breaks down early-stage cold start from Founder-Market Fit (FMF) and Narrative-Market Fit (NMF) to Product-Market Fit (PMF)—combining macro liquidity timing, dual-track whale vs. retail UX design, and fundraising & token launch playbooks.",
+      "Maps early cold start from FMF and NMF to PMF, pairing macro liquidity timing and dual-track UX with fundraising and launch playbooks.",
     takeaways: [
       {
         index: "01 · Triple-Fit Framework",
@@ -59,7 +59,7 @@ export const BLOG_POSTS_EN: Record<string, BlogPostEnOverlay> = {
     focusArea: "Dynamic 6-Stage Model · Churn Early-Warning · 11-Segment Playbooks",
     sourceLabel: "Original Portfolio Research",
     summary:
-      "A legacy New → Growing → Mature one-way model only moves upward: it hides whether new users drop off at KYC, first deposit, or first trade, and fails to flag veteran traders who quietly churn. Benchmarking a dynamic 6-stage architecture using a 7-day post-deposit conversion window, 14-day active trading days, and a ≥ $10 balance threshold, this report specifies targeted product & CRM playbooks across 11 user sub-segments.",
+      "Replaces static upward-only tiers with a dynamic 6-stage lifecycle model, using a 7-day conversion window and ≥ $10 balance line across 11 cohorts.",
     takeaways: [
       {
         index: "01 · Diagnosis",
@@ -87,7 +87,7 @@ export const BLOG_POSTS_EN: Record<string, BlogPostEnOverlay> = {
     focusArea: "Competitor Benchmarks · UX/Social Audit · Risk Guardrails",
     sourceLabel: "Original Portfolio Plan",
     summary:
-      "Crypto card demand is real, but card issuance and payment rails sit with licensed issuers and card networks. Without cashback budgets, PayMight should focus on local-bank off-ramping and T+1 KYC, fix immediate product/website conversion bugs first, and grow through real off-ramp demos, step-by-step points, and honest risk expectations.",
+      "Skips cashback wars to focus on local-bank off-ramping and T+1 KYC—fixing onboarding UX blockers first, then driving retention via points and transparent fees.",
     takeaways: [
       {
         index: "01 · Positioning",
@@ -106,6 +106,35 @@ export const BLOG_POSTS_EN: Record<string, BlogPostEnOverlay> = {
       },
     ],
   },
+  "cex-futures-calculator-comparison": {
+    tocLabel: "CEX Futures Product Teardown",
+    title: "CEX Futures Product Comparison: Calculator Benchmark, Pair Coverage & KCEX Redesign",
+    subtitle:
+      "Hands-on App & Web Teardown Across Binance, OKX, Bitget, MEXC, KCEX, and Bybit",
+    category: "Trading Product Teardown",
+    focusArea: "8-Dimension Calculator Benchmark · Pair Strategy · KCEX Web Redesign",
+    sourceLabel: "Original Product Research (20-Slide PPTX)",
+    externalLinkLabel: "Download Full PPTX Deck ↗",
+    summary:
+      "Benchmarks futures calculators across 6 exchanges on 8 dimensions (MEXC 36/40, KCEX 33/40), pairs long-tail listing data, and delivers a dual-mode KCEX Web redesign.",
+    takeaways: [
+      {
+        index: "01 · Calculator Benchmark",
+        title: "MEXC Leads (36/40), KCEX Second (33/40)",
+        body: "Only MEXC and KCEX cover all 6 modules including funding fees; Binance leads in beginner guidance (30/40), while Bybit lacks clear entry and disclaimers.",
+      },
+      {
+        index: "02 · Listing Strategy",
+        title: "Pair Breadth Diverges from Volume—Long-Tail Alpha Wins",
+        body: "MEXC (822) and KCEX (645) capture high-beta traders via breadth; OKX (352) curates for compliance while top venues rely on liquidity moats.",
+      },
+      {
+        index: "03 · KCEX Web Redesign",
+        title: "Beginner/Pro Dual Modes, Pre-Trade Risk & Low-Fee Callouts",
+        body: "Adds customizable workspace layouts and enlarged volume panels, surfaces pre-trade liquidation previews, and highlights 0% Maker fees.",
+      },
+    ],
+  },
   "yala-bitsmiley-btcfi": {
     tocLabel: "Yala vs. BitSmiley (BTCFi)",
     title: "Deep Dive: Yala vs. BitSmiley | Unlocking Trillion-Dollar BTC Liquidity",
@@ -116,7 +145,7 @@ export const BLOG_POSTS_EN: Record<string, BlogPostEnOverlay> = {
     sourceLabel: "WeChat Research Publication",
     externalLinkLabel: "Read Original on WeChat ↗",
     summary:
-      "Bitcoin DeFi (BTCFi) TVL surged from $492M to $7.14B, yet over 80% clustered in staking—leaving lending and stablecoins wide open. This report compares Yala and BitSmiley across custody architecture, liquidation buffers, tokenomics, and interest-rate design.",
+      "Examines post-staking BTC lending and stablecoin growth, comparing Yala and BitSmiley across custody architecture, liquidation buffers, and rate pricing.",
     takeaways: [
       {
         index: "01 · Whitespace",
@@ -145,7 +174,7 @@ export const BLOG_POSTS_EN: Record<string, BlogPostEnOverlay> = {
     sourceLabel: "Co-Authored Longform on X (@0xFaelan)",
     externalLinkLabel: "Read Original Thread on X ↗",
     summary:
-      "Driven by Taproot adoption, spot ETF inflows, and post-halving miner economics, Bitcoin ecosystem TVL surpassed $5B (30× in two years). Structured across Infrastructure, BTCFi, and Native Apps, this report examines the engineering and economic tradeoffs of Lightning, BitVM, RGB, Taproot, Babylon, and Odin.fun.",
+      "Maps Bitcoin's evolution across Infrastructure, BTCFi, and Native Apps—analyzing the engineering tradeoffs of Lightning, BitVM, RGB, Babylon, and Odin.fun.",
     takeaways: [
       {
         index: "01 · Scaling Tradeoffs",

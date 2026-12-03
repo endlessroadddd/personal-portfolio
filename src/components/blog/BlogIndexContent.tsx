@@ -93,9 +93,11 @@ export function BlogIndexContent({
             const themeClass = getVisualThemeClass(post.metadata.visualTheme);
             const title = isEn && en ? en.title : post.metadata.title;
             const subtitle = isEn && en ? en.subtitle : post.metadata.subtitle;
+            const summary = isEn && en ? en.summary : post.metadata.summary;
             const category =
               isEn && en ? en.category : post.metadata.category || post.metadata.tag || "Research";
             const focusArea = isEn && en ? en.focusArea : post.metadata.focusArea;
+            const isLocalFile = Boolean(post.metadata.link?.startsWith("/files/"));
             const externalLabel =
               isEn && en?.externalLinkLabel
                 ? en.externalLinkLabel
@@ -125,6 +127,8 @@ export function BlogIndexContent({
                     {subtitle && <p className={styles.postSubtitle}>{subtitle}</p>}
                   </div>
 
+                  {summary && <p className={styles.postSummary}>{summary}</p>}
+
                   <dl className={styles.specList}>
                     {focusArea && (
                       <div className={styles.specRow}>
@@ -141,8 +145,9 @@ export function BlogIndexContent({
                     {post.metadata.link && (
                       <a
                         href={post.metadata.link}
-                        target="_blank"
-                        rel="noopener noreferrer"
+                        target={isLocalFile ? undefined : "_blank"}
+                        rel={isLocalFile ? undefined : "noopener noreferrer"}
+                        download={isLocalFile ? true : undefined}
                         className={styles.secondaryLink}
                       >
                         {externalLabel}

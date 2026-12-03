@@ -60,6 +60,7 @@ export function BlogPostContent({
   const sourceLabel = isEn && en ? en.sourceLabel : post.sourceLabel;
   const summary = isEn && en ? en.summary : post.summary;
   const takeaways = isEn && en ? en.takeaways : post.takeaways;
+  const isLocalFile = Boolean(post.link?.startsWith("/files/"));
   const externalLabel =
     isEn && en?.externalLinkLabel
       ? en.externalLinkLabel
@@ -99,8 +100,9 @@ export function BlogPostContent({
           {post.link && (
             <a
               href={post.link}
-              target="_blank"
-              rel="noopener noreferrer"
+              target={isLocalFile ? undefined : "_blank"}
+              rel={isLocalFile ? undefined : "noopener noreferrer"}
+              download={isLocalFile ? true : undefined}
               className={styles.quietNavLink}
             >
               {externalLabel}
@@ -148,8 +150,9 @@ export function BlogPostContent({
           {post.link && (
             <a
               href={post.link}
-              target="_blank"
-              rel="noopener noreferrer"
+              target={isLocalFile ? undefined : "_blank"}
+              rel={isLocalFile ? undefined : "noopener noreferrer"}
+              download={isLocalFile ? true : undefined}
               className={styles.secondaryLink}
             >
               {isEn
