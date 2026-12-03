@@ -1,6 +1,7 @@
 "use client";
 
-import { Media, MasonryGrid } from "@once-ui-system/core";
+import { MasonryGrid } from "@once-ui-system/core";
+import { LightboxMedia } from "@/components/hackathons/LightboxMedia";
 import { gallery } from "@/resources";
 import styles from "./GalleryView.module.scss";
 
@@ -10,14 +11,15 @@ export default function GalleryView() {
       <MasonryGrid columns={2} s={{ columns: 1 }} gap="20">
         {gallery.images.map((image, index) => (
           <div key={index} className={styles.photoCard}>
-            <Media
-              enlarge
-              priority={index < 10}
-              sizes="(max-width: 560px) 100vw, 50vw"
-              radius="l"
-              aspectRatio={image.orientation === "horizontal" ? "16 / 9" : "3 / 4"}
+            <LightboxMedia
               src={image.src}
               alt={image.alt}
+              frameClassName={
+                image.orientation === "horizontal"
+                  ? styles.photoFrameHorizontal
+                  : styles.photoFrameVertical
+              }
+              imgClassName={styles.photoImg}
             />
           </div>
         ))}

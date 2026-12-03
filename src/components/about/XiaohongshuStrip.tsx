@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import styles from "./about.module.scss";
 
 const XHS_PROFILE_URL =
@@ -11,21 +12,27 @@ export function XiaohongshuStrip() {
   const [copied, setCopied] = useState(false);
   const [lightboxOpen, setLightboxOpen] = useState(false);
 
+  const handleClose = useCallback(() => {
+    setLightboxOpen(false);
+  }, []);
+
   useEffect(() => {
     if (!lightboxOpen) return;
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
-        setLightboxOpen(false);
+        event.preventDefault();
+        event.stopPropagation();
+        handleClose();
       }
     };
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
-    document.addEventListener("keydown", handleKeyDown);
+    window.addEventListener("keydown", handleKeyDown, true);
     return () => {
       document.body.style.overflow = previousOverflow;
-      document.removeEventListener("keydown", handleKeyDown);
+      window.removeEventListener("keydown", handleKeyDown, true);
     };
-  }, [lightboxOpen]);
+  }, [lightboxOpen, handleClose]);
 
   const handleCopyId = async () => {
     try {
@@ -91,7 +98,10 @@ export function XiaohongshuStrip() {
         <button
           type="button"
           className={styles.xhsMediaTrigger}
-          onClick={() => setLightboxOpen(true)}
+          onClick={(e) => {
+            e.stopPropagation();
+            setLightboxOpen(true);
+          }}
           aria-label="放大查看小红书主页与笔记墙原图"
         >
           <div className={styles.xhsFusedCanvas}>
@@ -116,60 +126,68 @@ export function XiaohongshuStrip() {
         </button>
       </div>
 
-      {lightboxOpen && (
-        <dialog
-          open
-          className={styles.xhsLightboxOverlay}
-          aria-modal="true"
-          aria-label="Faelan 小红书主页大图预览"
-        >
-          <button
-            type="button"
-            className={styles.xhsLightboxBackdrop}
-            onClick={() => setLightboxOpen(false)}
-            aria-label="关闭大图预览"
-          />
-          <div className={styles.xhsLightboxTopBar}>
-            <span className={styles.xhsLightboxTitle}>
-              小红书 · faelan🦈（ID: {XHS_ID}）
-            </span>
-            <div className={styles.xhsLightboxControls}>
-              <a
-                href={XHS_PROFILE_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={styles.xhsLightboxLink}
-              >
-                前往小红书主页 ↗
-              </a>
-              <button
-                type="button"
-                className={styles.xhsLightboxClose}
-                onClick={() => setLightboxOpen(false)}
-                aria-label="关闭大图预览"
-              >
-                关闭 · ESC
-              </button>
+      {lightboxOpen &&
+        typeof document !== "undefined" &&
+        createPortal(
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-label="Faelan 小红书主页大图预览"
+            className={styles.xhsLightboxOverlay}
+            onClick={(e) => {
+              e.stopPropagation();
+              handleClose();
+            }}
+          >
+            <div className={styles.xhsLightboxTopBar}>
+              <span className={styles.xhsLightboxTitle}>
+                小红书 · faelan🦈（ID: {XHS_ID}）
+              </span>
+              <div className={styles.xhsLightboxControls}>
+                <a
+                  href={XHS_PROFILE_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={styles.xhsLightboxLink}
+                  onClick={(e) => e.stopPropagation()}
+                >
+                  前往小红书主页 ↗
+                </a>
+                <button
+                  type="button"
+                  className={styles.xhsLightboxClose}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    handleClose();
+                  }}
+                  aria-label="关闭大图预览"
+                >
+                  关闭 · ESC
+                </button>
+              </div>
             </div>
-          </div>
-          <div className={styles.xhsLightboxCanvas}>
-            <div className={styles.xhsLightboxSheet}>
-              <div className={styles.xhsLightboxHeaderImgWrap}>
+            <div className={styles.xhsLightboxCanvas}>
+              <div
+                className={styles.xhsLightboxSheet}
+                onClick={(e) => e.stopPropagation()}
+              >
+                <div className={styles.xhsLightboxHeaderImgWrap}>
+                  <img
+                    src="/images/about/xhs-profile.png"
+                    alt="Faelan 小红书主页简介"
+                    className={styles.xhsLightboxProfileImg}
+                  />
+                </div>
                 <img
-                  src="/images/about/xhs-profile.png"
-                  alt="Faelan 小红书主页简介"
-                  className={styles.xhsLightboxProfileImg}
+                  src="/images/about/xhs-notes.jpg"
+                  alt="Faelan 小红书主页笔记列表"
+                  className={styles.xhsLightboxNotesImg}
                 />
               </div>
-              <img
-                src="/images/about/xhs-notes.jpg"
-                alt="Faelan 小红书主页笔记列表"
-                className={styles.xhsLightboxNotesImg}
-              />
             </div>
-          </div>
-        </dialog>
-      )}
+          </div>,
+          document.body,
+        )}
     </>
   );
 }

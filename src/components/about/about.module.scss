@@ -587,25 +587,16 @@
 .xhsLightboxOverlay {
   position: fixed;
   inset: 0;
-  z-index: 999;
+  z-index: 9999;
   width: 100vw;
   height: 100vh;
-  max-width: none;
-  max-height: none;
   margin: 0;
   padding: 0;
   border: none;
-  background: rgba(14, 16, 20, 0.84);
+  background: rgba(14, 16, 20, 0.88);
   backdrop-filter: blur(8px);
   display: flex;
   flex-direction: column;
-}
-
-.xhsLightboxBackdrop {
-  position: fixed;
-  inset: 0;
-  border: none;
-  background: transparent;
   cursor: zoom-out;
 }
 
@@ -633,13 +624,14 @@
 }
 
 .xhsLightboxLink {
-  padding: 7px 14px;
+  padding: 8px 15px;
   border-radius: 999px;
   background: #073684;
   color: #ffffff !important;
   font-size: 12.5px;
   font-weight: 600;
   text-decoration: none;
+  cursor: pointer;
   transition: background-color 0.18s ease;
 
   &:hover {
@@ -648,18 +640,19 @@
 }
 
 .xhsLightboxClose {
-  padding: 7px 14px;
+  padding: 8px 16px;
   border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(255, 255, 255, 0.12);
   color: #ffffff;
   font-size: 12.5px;
   font-weight: 600;
   cursor: pointer;
-  transition: background-color 0.18s ease;
+  transition: background-color 0.18s ease, border-color 0.18s ease;
 
   &:hover {
-    background: rgba(255, 255, 255, 0.2);
+    background: rgba(255, 255, 255, 0.24);
+    border-color: rgba(255, 255, 255, 0.48);
   }
 }
 
@@ -667,22 +660,24 @@
   position: relative;
   z-index: 2;
   flex: 1;
+  min-height: 0;
   overflow: auto;
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: center;
-  padding: 8px 24px 32px;
-  pointer-events: none;
+  padding: 8px 24px 36px;
+  cursor: zoom-out;
 }
 
 .xhsLightboxSheet {
   width: min(960px, 100%);
+  margin: auto;
   background: #ffffff;
   border-radius: 16px;
   overflow: hidden;
   border: 1px solid rgba(255, 255, 255, 0.16);
   box-shadow: 0 28px 80px rgba(0, 0, 0, 0.42);
-  pointer-events: auto;
+  cursor: default;
 }
 
 .xhsLightboxHeaderImgWrap {

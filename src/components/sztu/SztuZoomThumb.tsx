@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import styles from "./sztu.module.scss";
 
 interface SztuZoomThumbProps {
@@ -18,21 +19,27 @@ export function SztuZoomThumb({
 }: SztuZoomThumbProps) {
   const [open, setOpen] = useState(false);
 
+  const handleClose = useCallback(() => {
+    setOpen(false);
+  }, []);
+
   useEffect(() => {
     if (!open) return;
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
-        setOpen(false);
+        event.preventDefault();
+        event.stopPropagation();
+        handleClose();
       }
     };
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
-    document.addEventListener("keydown", handleKeyDown);
+    window.addEventListener("keydown", handleKeyDown, true);
     return () => {
       document.body.style.overflow = previousOverflow;
-      document.removeEventListener("keydown", handleKeyDown);
+      window.removeEventListener("keydown", handleKeyDown, true);
     };
-  }, [open]);
+  }, [open, handleClose]);
 
   const posClass =
     position === "top"
@@ -47,7 +54,10 @@ export function SztuZoomThumb({
         <button
           type="button"
           className={styles.textZoomTrigger}
-          onClick={() => setOpen(true)}
+          onClick={(e) => {
+            e.stopPropagation();
+            setOpen(true);
+          }}
         >
           {textLabel}
         </button>
@@ -55,7 +65,10 @@ export function SztuZoomThumb({
         <button
           type="button"
           className={styles.stripThumbBtn}
-          onClick={() => setOpen(true)}
+          onClick={(e) => {
+            e.stopPropagation();
+            setOpen(true);
+          }}
           aria-label={`放大查看：${alt}`}
         >
           <img
@@ -69,34 +82,43 @@ export function SztuZoomThumb({
         </button>
       )}
 
-      {open && (
-        <dialog
-          open
-          className={styles.lightboxOverlay}
-          aria-modal="true"
-          aria-label={alt}
-        >
-          <button
-            type="button"
-            className={styles.lightboxBackdrop}
-            onClick={() => setOpen(false)}
-            aria-label="关闭大图预览"
-          />
-          <div className={styles.lightboxTopBar}>
-            <span className={styles.lightboxTitle}>{alt}</span>
-            <button
-              type="button"
-              className={styles.lightboxClose}
-              onClick={() => setOpen(false)}
-            >
-              关闭 · ESC
-            </button>
-          </div>
-          <div className={styles.lightboxCanvas}>
-            <img src={src} alt={alt} className={styles.lightboxImg} />
-          </div>
-        </dialog>
-      )}
+      {open &&
+        typeof document !== "undefined" &&
+        createPortal(
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-label={alt}
+            className={styles.lightboxOverlay}
+            onClick={(e) => {
+              e.stopPropagation();
+              handleClose();
+            }}
+          >
+            <div className={styles.lightboxTopBar}>
+              <span className={styles.lightboxTitle}>{alt}</span>
+              <button
+                type="button"
+                className={styles.lightboxClose}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  handleClose();
+                }}
+              >
+                关闭 · ESC
+              </button>
+            </div>
+            <div className={styles.lightboxCanvas}>
+              <img
+                src={src}
+                alt={alt}
+                className={styles.lightboxImg}
+                onClick={(e) => e.stopPropagation()}
+              />
+            </div>
+          </div>,
+          document.body,
+        )}
     </>
   );
 }
