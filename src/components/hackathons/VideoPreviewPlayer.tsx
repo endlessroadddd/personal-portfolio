@@ -61,7 +61,7 @@ export function VideoPreviewPlayer({
           type="button"
           onClick={() => setPlaying(true)}
           className={styles.videoPosterBtn}
-          aria-label={`${resolvedCaption}：${posterAlt}`}
+          aria-label={isEn ? `${resolvedCaption}: ${posterAlt}` : `${resolvedCaption}：${posterAlt}`}
         >
           <img src={posterSrc} alt={posterAlt} className={styles.videoPosterImg} />
           <span className={styles.videoScrim} aria-hidden="true" />

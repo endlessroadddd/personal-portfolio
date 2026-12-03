@@ -127,13 +127,13 @@ export function HackathonsIndexContent({ children }: { children?: React.ReactNod
                 ) : (
                   <Link
                     href={`/hackathons/${item.slug}`}
-                    className={`${styles.caseMedia} ${isContain ? styles.caseMediaContain : ""}`}
+                    className={`${styles.mediaFrame} ${isContain ? styles.mediaFrameMat : ""}`}
                     aria-label={isEn ? `Open ${item.name} case study` : `查看 ${item.name} 项目详情`}
                   >
                     <img
                       src={item.cardVisual.src}
                       alt={item.cardVisual.alt}
-                      className={isContain ? styles.caseMediaImgContain : styles.caseMediaImg}
+                      className={isContain ? styles.mediaImgContain : styles.mediaImg}
                     />
                   </Link>
                 )}
